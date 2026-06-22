@@ -8,12 +8,13 @@ public class Corrector {
 
         for (String str : strs) {
 
-            if (str.contains("b")) {
-                str = str.replace("b", "o");
-            }
+            str = str.replace("b", "o");
+
             count++;
             sb.append(count).append(") ").append(str).append("\n");
         }
+
+        sb.deleteCharAt(sb.length() - 1);
         return sb.toString();
     }
 }
