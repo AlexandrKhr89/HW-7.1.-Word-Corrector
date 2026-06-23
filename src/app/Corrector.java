@@ -3,18 +3,24 @@ package app;
 public class Corrector {
 
     public String handleData(String[] strs) {
-        StringBuilder sb = new StringBuilder();
-        int count = 0;
+        if (strs != null && strs.length > 0) {
 
-        for (String str : strs) {
+            StringBuilder sb = new StringBuilder();
+            int count = 0;
 
-            str = str.replace("b", "o");
+            for (String str : strs) {
 
-            count++;
-            sb.append(count).append(") ").append(str).append("\n");
+                str = str.replace("b", "o");
+
+                count++;
+                sb.append(count).append(") ").append(str).append("\n");
+            }
+
+            sb.deleteCharAt(sb.length() - 1);
+            return sb.toString();
+
+        } else {
+            return "";
         }
-
-        sb.deleteCharAt(sb.length() - 1);
-        return sb.toString();
     }
 }
